@@ -48,10 +48,15 @@ Guarda cada tarea como documento nuevo en `tareas` con id corto (`t-<fecha>-<n>`
   "motivo": "Por qué va en ese montón, en una frase",
   "plan": "Qué voy a hacer (o, si es del montón tu, cómo te puedo ayudar)",
   "estado": "nueva",
+  "minutos": 30,
   "creada": 1763560000000,
   "actualizada": 1763560000000
 }
 ```
+
+`minutos` es el tiempo que le llevaría al usuario hacerlo a mano, sin ayuda. Es lo que el panel suma como «tiempo ahorrado», así que estímalo con honestidad y sin inflarlo: 10 min para un correo corto, 30–60 para comparar opciones, 60–120 para una entrada de blog. En el montón `tu` es lo que le llevará a él, y no cuenta como ahorro. Si al terminar ves que la estimación estaba muy lejos, corrígela.
+
+Cuando una tarea pase a `lista`, guarda también `terminada` con la hora (en milisegundos). El panel lo usa para el ahorro «esta semana». Si el revisor la da por mala (`revision.ok: false`), su tiempo no cuenta como ahorrado.
 
 Después responde en el chat con un resumen corto por montón y el enlace al panel. No empieces a trabajar hasta que el usuario pulse «Hazlo» o lo diga.
 
