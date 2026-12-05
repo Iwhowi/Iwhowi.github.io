@@ -348,6 +348,30 @@ def run():
             time.sleep(5)
 
 
+def run_once():
+    """Una sola pasada: procesa los mensajes pendientes y los avisos vencidos.
+
+    Pensado para ejecutarse cada pocos minutos (GitHub Actions).
+    Telegram guarda los mensajes 24 h, así que no se pierde nada entre pasadas.
+    """
+    if not TOKEN:
+        sys.exit("Falta la variable TELEGRAM_TOKEN")
+    st = load()
+    r = api("getUpdates", offset=st["offset"], timeout=0, allowed_updates=json.dumps(["message"]))
+    for u in r.get("result", []):
+        st["offset"] = u["update_id"] + 1
+        if "message" in u:
+            try:
+                handle(u["message"], st)
+            except Exception:
+                log.exception("Error procesando un mensaje")
+    check_due(st, dt.datetime.now(ZONE))
+    save(st)
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    run()
+    if "--once" in sys.argv:
+        run_once()
+    else:
+        run()

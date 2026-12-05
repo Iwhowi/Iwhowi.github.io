@@ -67,3 +67,20 @@ El ID es el número `#` que aparece al guardar o al listar.
 ```bash
 python3 -m unittest -v test_bot.py
 ```
+
+## Modo gratis: GitHub Actions (recomendado)
+
+El bot corre en la nube de GitHub cada 5 minutos (`.github/workflows/secretaria-bot.yml`). No necesita tu ordenador ni tarjeta de crédito. Los avisos pueden llegar con 5–15 minutos de retraso.
+
+Las notas se guardan **cifradas** en `secretaria-bot/data.json.enc`, porque el repositorio es público.
+
+**Configuración (una vez):**
+
+1. En GitHub: *Settings → Secrets and variables → Actions → New repository secret*. Crea:
+   - `TELEGRAM_TOKEN`: el token de @BotFather.
+   - `DATA_KEY`: una contraseña larga que elijas tú (guárdala; sin ella no se pueden leer las notas).
+   - `TELEGRAM_OWNER_ID` (opcional): tu chat id. Si no lo pones, el primero que escriba al bot queda como dueño.
+2. El workflow solo se ejecuta desde la rama principal (`main`). Hay que fusionar la rama con `main`.
+3. Escribe `/start` a tu bot. Para probar sin esperar 5 minutos: pestaña *Actions → Secretaria bot → Run workflow*.
+
+Si cambias de contraseña `DATA_KEY`, las notas guardadas dejan de poder leerse.
